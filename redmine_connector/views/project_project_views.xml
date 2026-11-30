@@ -45,34 +45,28 @@
                 <page string="Serveurs" name="redmine_servers">
                     <group>
                         <group string="PROD" name="prod">
-                            <field name="prod_site_url" widget="url" string="URL du site"/>
+                            <field name="prod_site_url" widget="url" string="Serveur"/>
                             <field name="prod_url" widget="url" string="URL back-office"/>
                             <field name="prod_user" widget="CopyClipboardChar" string="Utilisateur"/>
                             <field name="prod_password" widget="CopyClipboardChar" string="Mot de passe"/>
                         </group>
                         <group string="PREPROD" name="preprod">
-                            <field name="preprod_site_url" widget="url" string="URL du site"/>
+                            <field name="preprod_site_url" widget="url" string="Serveur"/>
                             <field name="preprod_url" widget="url" string="URL back-office"/>
-                            <field name="preprod_user" widget="CopyClipboardChar" string="Utilisateur"/>
-                            <field name="preprod_password" widget="CopyClipboardChar" string="Mot de passe"/>
                             <field name="preprod_basic_auth_user" widget="CopyClipboardChar" string="Basic auth : user"/>
                             <field name="preprod_basic_auth_password" widget="CopyClipboardChar" string="Basic auth : pass"/>
+                            <field name="preprod_user" widget="CopyClipboardChar" string="Utilisateur"/>
+                            <field name="preprod_password" widget="CopyClipboardChar" string="Mot de passe"/>
                         </group>
                         <group string="SSH / FTP PROD" name="prod_server">
-                            <field name="prod_server_protocol" string="Protocole"/>
                             <field name="prod_server_host" widget="CopyClipboardChar" string="Serveur"/>
-                            <field name="prod_server_port" string="Port"/>
                             <field name="prod_server_user" widget="CopyClipboardChar" string="Utilisateur"/>
                             <field name="prod_server_password" widget="CopyClipboardChar" string="Mot de passe"/>
-                            <field name="prod_server_path" widget="CopyClipboardChar" string="Chemin"/>
                         </group>
                         <group string="SSH / FTP PREPROD" name="preprod_server">
-                            <field name="preprod_server_protocol" string="Protocole"/>
                             <field name="preprod_server_host" widget="CopyClipboardChar" string="Serveur"/>
-                            <field name="preprod_server_port" string="Port"/>
                             <field name="preprod_server_user" widget="CopyClipboardChar" string="Utilisateur"/>
                             <field name="preprod_server_password" widget="CopyClipboardChar" string="Mot de passe"/>
-                            <field name="preprod_server_path" widget="CopyClipboardChar" string="Chemin"/>
                         </group>
                     </group>
                 </page>
