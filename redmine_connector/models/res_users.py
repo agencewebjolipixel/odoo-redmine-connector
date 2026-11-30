@@ -71,7 +71,7 @@ class ResUsers(models.Model):
     def _redmine_client(self):
         self.ensure_one()
         _ = self.env._
-        base_url = self.env["ir.config_parameter"].sudo().get_param("redmine_connector.url")
+        base_url = self.env["ir.config_parameter"].sudo().get_str("redmine_connector.url")
         if not base_url:
             raise UserError(_("L'URL Redmine n'est pas configurée (Paramètres > Projet > Redmine)."))
         key = self._redmine_key_record().api_key
