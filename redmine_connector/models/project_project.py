@@ -11,25 +11,15 @@ from .res_config_settings import DEFAULT_MODULES
 
 _logger = logging.getLogger(__name__)
 
-SERVER_PROTOCOLS = [
-    ("sftp", "SFTP"),
-    ("ssh", "SSH"),
-    ("ftp", "FTP"),
-    ("ftps", "FTPS"),
-]
-
 # Suffixes communs aux environnements PROD et PREPROD
 ENV_SUFFIXES = [
     "site_url",
     "url",
     "user",
     "password",
-    "server_protocol",
     "server_host",
-    "server_port",
     "server_user",
     "server_password",
-    "server_path",
 ]
 PREPROD_EXTRA = ["basic_auth_user", "basic_auth_password"]
 
@@ -39,8 +29,6 @@ WIKI_FIELDS = (
     + [f"preprod_{s}" for s in ENV_SUFFIXES]
     + [f"preprod_{s}" for s in PREPROD_EXTRA]
 )
-
-TODO = "_à compléter_"
 
 
 def _slugify(name):
@@ -89,32 +77,26 @@ class ProjectProject(models.Model):
     # ------------------------------------------------------------------
     # Infos serveur PROD
     # ------------------------------------------------------------------
-    prod_site_url = fields.Char(string="URL du site (PROD)")
+    prod_site_url = fields.Char(string="Serveur (PROD)")
     prod_url = fields.Char(string="URL back-office (PROD)")
     prod_user = fields.Char(string="Utilisateur back-office (PROD)")
     prod_password = fields.Char(string="Mot de passe back-office (PROD)")
-    prod_server_protocol = fields.Selection(SERVER_PROTOCOLS, string="Protocole (PROD)")
-    prod_server_host = fields.Char(string="Serveur (PROD)")
-    prod_server_port = fields.Char(string="Port (PROD)")
+    prod_server_host = fields.Char(string="Serveur SSH/FTP (PROD)")
     prod_server_user = fields.Char(string="Utilisateur SSH/FTP (PROD)")
     prod_server_password = fields.Char(string="Mot de passe SSH/FTP (PROD)")
-    prod_server_path = fields.Char(string="Chemin (PROD)")
 
     # ------------------------------------------------------------------
     # Infos serveur PREPROD
     # ------------------------------------------------------------------
-    preprod_site_url = fields.Char(string="URL du site (PREPROD)")
+    preprod_site_url = fields.Char(string="Serveur (PREPROD)")
     preprod_url = fields.Char(string="URL back-office (PREPROD)")
     preprod_user = fields.Char(string="Utilisateur back-office (PREPROD)")
     preprod_password = fields.Char(string="Mot de passe back-office (PREPROD)")
     preprod_basic_auth_user = fields.Char(string="Basic auth utilisateur (PREPROD)")
     preprod_basic_auth_password = fields.Char(string="Basic auth mot de passe (PREPROD)")
-    preprod_server_protocol = fields.Selection(SERVER_PROTOCOLS, string="Protocole (PREPROD)")
-    preprod_server_host = fields.Char(string="Serveur (PREPROD)")
-    preprod_server_port = fields.Char(string="Port (PREPROD)")
+    preprod_server_host = fields.Char(string="Serveur SSH/FTP (PREPROD)")
     preprod_server_user = fields.Char(string="Utilisateur SSH/FTP (PREPROD)")
     preprod_server_password = fields.Char(string="Mot de passe SSH/FTP (PREPROD)")
-    preprod_server_path = fields.Char(string="Chemin (PREPROD)")
 
     # ------------------------------------------------------------------
     # Helpers
@@ -231,51 +213,44 @@ class ProjectProject(models.Model):
     def _redmine_wiki_render(self):
         self.ensure_one()
 
-        def val(value, code=False):
-            if value in (False, None) or not str(value).strip():
-                return TODO
-            value = str(value).strip()
-            if not code:
-                return value
+        def text(value):
+            """Valeur brute ; vide si non renseignée."""
+            return str(value).strip() if value and str(value).strip() else ""
+
+        def code(value):
+            """Valeur entre backticks ; `````` vide prêt à remplir si non renseignée."""
+            value = text(value)
+            if not value:
+                return "``"
             return f"`` {value} ``" if "`" in value else f"`{value}`"
 
-        protocols = dict(SERVER_PROTOCOLS)
+        def line(label, value):
+            return f"**{label} :** {value}".rstrip()
 
         def env_block(prefix, label, basic_auth=False):
             g = lambda suffix: self[f"{prefix}_{suffix}"]  # noqa: E731
             out = [
                 f"## {label}",
                 "",
-                f"**site :** {val(g('site_url'))}",
-                f"**url :** {val(g('url'))}",
-                f"**user :** {val(g('user'), True)}",
-                f"**pass :** {val(g('password'), True)}",
-                "",
+                line("Serveur", text(g("site_url"))),
+                line("URL", text(g("url"))),
             ]
             if basic_auth:
-                out += [
-                    f"### Basic auth {label}",
-                    "",
-                    f"**user :** {val(g('basic_auth_user'), True)}",
-                    f"**pass :** {val(g('basic_auth_password'), True)}",
-                    "",
-                ]
+                out.append(line("Basic auth", f"{code(g('basic_auth_user'))}/ {code(g('basic_auth_password'))}"))
             out += [
+                line("User", code(g("user"))),
+                line("Pass", code(g("password"))),
+                "",
                 f"### SSH / FTP {label}",
                 "",
-                f"**protocole :** {val(protocols.get(g('server_protocol')))}",
-                f"**serveur :** {val(g('server_host'))}",
-                f"**port :** {val(g('server_port'))}",
-                f"**user :** {val(g('server_user'), True)}",
-                f"**pass :** {val(g('server_password'), True)}",
-                f"**chemin :** {val(g('server_path'), True)}",
+                line("Serveur", text(g("server_host"))),
+                line("User", code(g("server_user"))),
+                line("Pass", code(g("server_password"))),
                 "",
             ]
             return out
 
         lines = [
-            f"# {self.name} - Wiki",
-            "",
             "> Infos serveur gérées depuis Odoo : toute modification faite ici "
             "sera écrasée à la prochaine mise à jour depuis Odoo.",
             "",
