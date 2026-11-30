@@ -1,4 +1,5 @@
-from odoo import Command, api, fields, models
+from odoo import api, fields, models
+from odoo.fields import Command
 from odoo.exceptions import UserError
 from odoo.tools import plaintext2html
 

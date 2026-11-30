@@ -19,19 +19,4 @@
         </field>
     </record>
 
-    <!-- Fiche utilisateur (administrateurs) -->
-    <record id="view_users_form_redmine" model="ir.ui.view">
-        <field name="name">res.users.form.redmine</field>
-        <field name="model">res.users</field>
-        <field name="inherit_id" ref="base.view_users_form"/>
-        <field name="arch" type="xml">
-            <xpath expr="//notebook" position="inside">
-                <page string="Redmine" name="redmine">
-                    <group>
-                        <field name="redmine_api_key" password="True"/>
-                    </group>
-                </page>
-            </xpath>
-        </field>
-    </record>
 </odoo>

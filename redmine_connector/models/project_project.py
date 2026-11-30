@@ -366,29 +366,3 @@ class ProjectProject(models.Model):
     def action_redmine_open_wiki(self):
         self.ensure_one()
         return self._redmine_open_url(self.redmine_wiki_url)
-
-    # Boutons dans le panneau de droite de la vue « Mises à jour » du projet
-    def _get_stat_buttons(self):
-        buttons = super()._get_stat_buttons()
-        if self.redmine_project_id:
-            buttons += [
-                {
-                    "icon": "bug",
-                    "text": self.env._("Redmine demandes"),
-                    "number": "",
-                    "action_type": "object",
-                    "action": "action_redmine_open_issues",
-                    "show": True,
-                    "sequence": 90,
-                },
-                {
-                    "icon": "book",
-                    "text": self.env._("Redmine wiki"),
-                    "number": "",
-                    "action_type": "object",
-                    "action": "action_redmine_open_wiki",
-                    "show": True,
-                    "sequence": 91,
-                },
-            ]
-        return buttons
