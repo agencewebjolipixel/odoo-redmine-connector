@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Mes préférences : chaque utilisateur saisit sa propre clé -->
+    <record id="view_users_form_simple_modif_redmine" model="ir.ui.view">
+        <field name="name">res.users.preferences.form.redmine</field>
+        <field name="model">res.users</field>
+        <field name="inherit_id" ref="base.view_users_form_simple_modif"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="Redmine" name="redmine">
+                    <group>
+                        <field name="redmine_api_key" password="True"
+                               placeholder="Redmine > Mon compte > Clé d'accès API"/>
+                    </group>
+                    <button name="action_redmine_test_connection" type="object" class="btn-secondary"
+                            string="Tester la connexion"/>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Fiche utilisateur (administrateurs) -->
+    <record id="view_users_form_redmine" model="ir.ui.view">
+        <field name="name">res.users.form.redmine</field>
+        <field name="model">res.users</field>
+        <field name="inherit_id" ref="base.view_users_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="Redmine" name="redmine">
+                    <group>
+                        <field name="redmine_api_key" password="True"/>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

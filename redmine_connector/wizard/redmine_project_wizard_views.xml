@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="redmine_project_wizard_form" model="ir.ui.view">
+        <field name="name">redmine.project.wizard.form</field>
+        <field name="model">redmine.project.wizard</field>
+        <field name="arch" type="xml">
+            <form>
+                <field name="mode" invisible="1"/>
+                <field name="project_id" invisible="1"/>
+
+                <!-- Mode liaison -->
+                <group invisible="mode != 'link'">
+                    <field name="choice_id" options="{'no_create': True, 'no_open': True}"
+                           required="mode == 'link'"/>
+                </group>
+
+                <!-- Mode import -->
+                <div invisible="mode != 'import'">
+                    <p class="text-muted">
+                        Cochez les projets à importer. Si un projet Odoo porte déjà le même nom,
+                        il est lié au lieu d'être dupliqué. Les projets déjà liés ne sont pas modifiés.
+                    </p>
+                    <field name="line_ids" nolabel="1">
+                        <list editable="bottom" create="false" delete="false"
+                              decoration-muted="linked_project_id">
+                            <field name="selected" readonly="linked_project_id"/>
+                            <field name="name" readonly="1"/>
+                            <field name="identifier" readonly="1"/>
+                            <field name="parent_name" readonly="1" optional="hide"/>
+                            <field name="homepage" readonly="1" optional="show"/>
+                            <field name="match_project_id" readonly="1"/>
+                            <field name="linked_project_id" readonly="1"/>
+                        </list>
+                    </field>
+                </div>
+
+                <footer>
+                    <button name="action_import" type="object" string="Importer la sélection"
+                            class="btn-primary" invisible="mode != 'import'"/>
+                    <button name="action_select_all" type="object" string="Tout cocher"
+                            class="btn-secondary" invisible="mode != 'import'"/>
+                    <button name="action_link" type="object" string="Lier"
+                            class="btn-primary" invisible="mode != 'link'"/>
+                    <button special="cancel" string="Annuler" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_redmine_import_projects" model="ir.actions.server">
+        <field name="name">Importer depuis Redmine</field>
+        <field name="model_id" ref="model_redmine_project_wizard"/>
+        <field name="state">code</field>
+        <field name="code">action = model.action_open_import()</field>
+    </record>
+</odoo>

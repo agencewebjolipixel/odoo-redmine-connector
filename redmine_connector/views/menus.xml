@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_redmine_import_projects"
+              name="Importer depuis Redmine"
+              parent="project.menu_project_config"
+              action="action_redmine_import_projects"
+              groups="project.group_project_manager"
+              sequence="90"/>
+</odoo>

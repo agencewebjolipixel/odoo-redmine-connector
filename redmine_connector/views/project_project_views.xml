@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="project_project_form_redmine" model="ir.ui.view">
+        <field name="name">project.project.form.redmine</field>
+        <field name="model">project.project</field>
+        <field name="inherit_id" ref="project.edit_project"/>
+        <field name="arch" type="xml">
+
+            <!-- Bandeaux d'état du wiki + smart buttons -->
+            <xpath expr="//div[@name='button_box']" position="before">
+                <field name="redmine_wiki_state" invisible="1"/>
+                <field name="redmine_project_id" invisible="1"/>
+                <div class="alert alert-warning d-flex align-items-center gap-2" role="alert"
+                     invisible="redmine_wiki_state != 'conflict'">
+                    <span class="flex-grow-1"><field name="redmine_wiki_message" readonly="1" nolabel="1"/></span>
+                    <button name="action_redmine_wiki_force_push" type="object" class="btn btn-warning btn-sm"
+                            string="Écraser le wiki Redmine"
+                            confirm="Le contenu actuel de la page wiki Redmine sera remplacé par les infos serveur d'Odoo. Continuer ?"/>
+                </div>
+                <div class="alert alert-danger d-flex align-items-center gap-2" role="alert"
+                     invisible="redmine_wiki_state != 'error'">
+                    <span class="flex-grow-1">Wiki Redmine non mis à jour : <field name="redmine_wiki_message" readonly="1" nolabel="1"/></span>
+                    <button name="action_redmine_wiki_push" type="object" class="btn btn-secondary btn-sm" string="Réessayer"/>
+                </div>
+            </xpath>
+
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_redmine_open_issues" type="object" class="oe_stat_button" icon="fa-bug"
+                        invisible="not redmine_project_id">
+                    <div class="o_field_widget o_stat_info">
+                        <span class="o_stat_text">Redmine</span>
+                        <span class="o_stat_text">Demandes</span>
+                    </div>
+                </button>
+                <button name="action_redmine_open_wiki" type="object" class="oe_stat_button" icon="fa-book"
+                        invisible="not redmine_project_id">
+                    <div class="o_field_widget o_stat_info">
+                        <span class="o_stat_text">Redmine</span>
+                        <span class="o_stat_text">Wiki</span>
+                    </div>
+                </button>
+            </xpath>
+
+            <xpath expr="//notebook" position="inside">
+                <page string="Serveurs" name="redmine_servers">
+                    <group>
+                        <group string="PROD" name="prod">
+                            <field name="prod_site_url" widget="url" string="URL du site"/>
+                            <field name="prod_url" widget="url" string="URL back-office"/>
+                            <field name="prod_user" widget="CopyClipboardChar" string="Utilisateur"/>
+                            <field name="prod_password" widget="CopyClipboardChar" string="Mot de passe"/>
+                        </group>
+                        <group string="PREPROD" name="preprod">
+                            <field name="preprod_site_url" widget="url" string="URL du site"/>
+                            <field name="preprod_url" widget="url" string="URL back-office"/>
+                            <field name="preprod_user" widget="CopyClipboardChar" string="Utilisateur"/>
+                            <field name="preprod_password" widget="CopyClipboardChar" string="Mot de passe"/>
+                            <field name="preprod_basic_auth_user" widget="CopyClipboardChar" string="Basic auth : user"/>
+                            <field name="preprod_basic_auth_password" widget="CopyClipboardChar" string="Basic auth : pass"/>
+                        </group>
+                        <group string="SSH / FTP PROD" name="prod_server">
+                            <field name="prod_server_protocol" string="Protocole"/>
+                            <field name="prod_server_host" widget="CopyClipboardChar" string="Serveur"/>
+                            <field name="prod_server_port" string="Port"/>
+                            <field name="prod_server_user" widget="CopyClipboardChar" string="Utilisateur"/>
+                            <field name="prod_server_password" widget="CopyClipboardChar" string="Mot de passe"/>
+                            <field name="prod_server_path" widget="CopyClipboardChar" string="Chemin"/>
+                        </group>
+                        <group string="SSH / FTP PREPROD" name="preprod_server">
+                            <field name="preprod_server_protocol" string="Protocole"/>
+                            <field name="preprod_server_host" widget="CopyClipboardChar" string="Serveur"/>
+                            <field name="preprod_server_port" string="Port"/>
+                            <field name="preprod_server_user" widget="CopyClipboardChar" string="Utilisateur"/>
+                            <field name="preprod_server_password" widget="CopyClipboardChar" string="Mot de passe"/>
+                            <field name="preprod_server_path" widget="CopyClipboardChar" string="Chemin"/>
+                        </group>
+                    </group>
+                </page>
+                <page string="Redmine" name="redmine">
+                    <div class="mb-3">
+                        <button name="action_redmine_create" type="object" class="btn-primary me-2"
+                                string="Créer dans Redmine" invisible="redmine_project_id"/>
+                        <button name="action_redmine_open_link_wizard" type="object" class="btn-secondary me-2"
+                                string="Lier à un projet Redmine existant" invisible="redmine_project_id"/>
+                        <button name="action_redmine_wiki_push" type="object" class="btn-secondary me-2"
+                                string="Mettre à jour le wiki" invisible="not redmine_project_id"/>
+                        <button name="action_redmine_unlink" type="object" class="btn-link text-danger"
+                                string="Délier de Redmine" invisible="not redmine_project_id"
+                                confirm="Le projet Odoo ne sera plus lié à Redmine (rien n'est supprimé dans Redmine). Continuer ?"/>
+                    </div>
+                    <group invisible="not redmine_project_id">
+                        <group>
+                            <field name="redmine_identifier" readonly="1"/>
+                            <field name="redmine_project_id" readonly="1"/>
+                            <field name="redmine_issues_url" widget="url"/>
+                            <field name="redmine_wiki_url" widget="url"/>
+                        </group>
+                        <group>
+                            <field name="redmine_wiki_state" readonly="1" widget="badge"
+                                   decoration-success="redmine_wiki_state == 'synced'"
+                                   decoration-warning="redmine_wiki_state == 'conflict'"
+                                   decoration-danger="redmine_wiki_state == 'error'"/>
+                            <field name="redmine_wiki_last_sync" readonly="1"/>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Filtre « Lié à Redmine » dans la recherche des projets -->
+    <record id="project_project_search_redmine" model="ir.ui.view">
+        <field name="name">project.project.search.redmine</field>
+        <field name="model">project.project</field>
+        <field name="inherit_id" ref="project.view_project_project_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//search" position="inside">
+                <filter name="redmine_linked" string="Lié à Redmine" domain="[('redmine_project_id', '>', 0)]"/>
+                <filter name="redmine_not_linked" string="Non lié à Redmine"
+                        domain="['|', ('redmine_project_id', '=', False), ('redmine_project_id', '=', 0)]"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_redmine" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.redmine</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="project.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//app[@name='project']" position="inside">
+                <block title="Redmine" name="redmine_setting_container">
+                    <setting string="URL Redmine" help="Adresse de votre Redmine, ex. https://redmine.mondomaine.fr">
+                        <field name="redmine_url" placeholder="https://redmine.example.com"/>
+                    </setting>
+                    <setting string="Page wiki des infos serveur" help="« Wiki » = page d'accueil du wiki du projet">
+                        <field name="redmine_wiki_page"/>
+                    </setting>
+                    <setting help="Utilise la clé API de l'utilisateur qui crée le projet. Sans clé, le projet est créé dans Odoo seulement.">
+                        <field name="redmine_auto_create"/>
+                    </setting>
+                    <setting string="Modules Redmine" help="Modules activés sur les projets Redmine créés depuis Odoo">
+                        <field name="redmine_modules"/>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+</odoo>
