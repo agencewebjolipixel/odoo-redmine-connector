@@ -119,8 +119,11 @@ class ProjectProject(models.Model):
     # ------------------------------------------------------------------
     # Helpers
     # ------------------------------------------------------------------
-    def _redmine_param(self, key, default=False):
-        return self.env["ir.config_parameter"].sudo().get_param(f"redmine_connector.{key}", default)
+    def _redmine_param(self, key, default=""):
+        return self.env["ir.config_parameter"].sudo().get_str(f"redmine_connector.{key}", default)
+
+    def _redmine_auto_create_enabled(self):
+        return self.env["ir.config_parameter"].sudo().get_bool("redmine_connector.auto_create", True)
 
     def _redmine_ref(self):
         self.ensure_one()
@@ -158,7 +161,7 @@ class ProjectProject(models.Model):
             ctx.get("redmine_no_create")
             or ctx.get("install_mode")
             or ctx.get("import_file")
-            or self._redmine_param("auto_create", "True") in (False, "False", "0", "")
+            or not self._redmine_auto_create_enabled()
             or not self._redmine_param("url")
         ):
             return projects
