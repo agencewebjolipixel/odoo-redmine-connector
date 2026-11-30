@@ -1,4 +1,0 @@
-id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
-access_redmine_project_wizard_user,redmine.project.wizard user,model_redmine_project_wizard,project.group_project_user,1,1,1,1
-access_redmine_project_choice_user,redmine.project.choice user,model_redmine_project_choice,project.group_project_user,1,1,1,1
-access_redmine_user_key_admin,redmine.user.key admin,model_redmine_user_key,base.group_system,1,1,1,1

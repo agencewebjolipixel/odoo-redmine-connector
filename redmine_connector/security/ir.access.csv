@@ -1,0 +1,4 @@
+id,name,model_id,group_id/id,operation,domain
+access_redmine_project_wizard_user,redmine.project.wizard user,redmine.project.wizard,project.group_project_user,crud,
+access_redmine_project_choice_user,redmine.project.choice user,redmine.project.choice,project.group_project_user,crud,
+access_redmine_user_key_admin,redmine.user.key admin,redmine.user.key,base.group_system,crud,
