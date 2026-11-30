@@ -10,7 +10,7 @@ Module Odoo **`redmine_connector`** (Odoo 20.0) : fait le lien entre les projets
 | Lier un projet Odoo existant à un projet Redmine existant | Fiche projet > onglet **Redmine** > *Lier à un projet Redmine existant* |
 | Créer dans Redmine à la création dans Odoo | Automatique (désactivable dans les Paramètres). Identifiant généré depuis le nom (`Mon Client` → `mon-client`, suffixe `-2` si pris). Bouton *Créer dans Redmine* sinon. |
 | Infos serveur PROD / PREPROD | Fiche projet > onglet **Serveurs** : serveur, URL back-office, user/pass, basic auth (PREPROD), SSH/FTP (serveur, user/pass). |
-| Wiki Redmine | À chaque enregistrement des infos serveur, la page wiki (par défaut la page d'accueil `Wiki`) est réécrite. Les champs vides restent vides (identifiants en ``` `` ``` prêts à remplir). Si la page contient déjà du contenu **non écrit par Odoo**, une fenêtre demande confirmation avant d'écraser. |
+| Wiki Redmine | À chaque enregistrement des infos serveur, la page wiki (par défaut la page d'accueil `Wiki`) est réécrite. Les champs vides restent vides (identifiants en `` ` ` `` prêts à remplir). Si la page contient déjà du contenu **non écrit par Odoo**, une fenêtre demande confirmation avant d'écraser. |
 | Smart buttons | **Redmine Demandes** et **Redmine Wiki** sur la fiche projet (et dans le panneau du tableau de bord projet), vers `/projects/<identifiant>/issues` et `/wiki`. |
 
 ## Configuration

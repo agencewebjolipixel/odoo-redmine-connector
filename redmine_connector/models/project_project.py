@@ -218,10 +218,14 @@ class ProjectProject(models.Model):
             return str(value).strip() if value and str(value).strip() else ""
 
         def code(value):
-            """Valeur entre backticks ; `````` vide prêt à remplir si non renseignée."""
+            """Valeur entre backticks, ou case de code vide prête à remplir.
+
+            Une valeur vide s'écrit « ` ` » (backtick, espace, backtick) : deux
+            backticks collés ouvriraient un bloc de code qui avalerait les lignes suivantes.
+            """
             value = text(value)
             if not value:
-                return "``"
+                return "` `"
             return f"`` {value} ``" if "`" in value else f"`{value}`"
 
         def line(label, value):
